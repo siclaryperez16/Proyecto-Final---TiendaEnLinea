@@ -9,8 +9,15 @@ const precioProducto = document.getElementById('precio-producto');
 const descripcionProducto = document.getElementById('descripcion-producto');
 const stockProducto = document.getElementById('stock-producto');
 const formularioDetalle = document.getElementById('form-agregar-detalle');
+const avisoAdminCompra = document.getElementById('admin-compra-bloqueada');
 const cantidadProducto = document.getElementById('cantidad-producto');
 const botonAgregarDetalle = document.getElementById('boton-agregar-detalle');
+const esAdministrador = obtenerUsuario()?.rol === 'admin';
+
+if (esAdministrador) {
+    formularioDetalle.hidden = true;
+    avisoAdminCompra.hidden = false;
+}
 
 // Aquí guardo el producto que se está consultando.
 let productoActual = null;
@@ -145,6 +152,11 @@ const validarCantidad = () => {
 // Agrego el producto seleccionado al carrito.
 formularioDetalle.addEventListener('submit', (evento) => {
     evento.preventDefault();
+
+    if (esAdministrador) {
+        avisoAdminCompra.hidden = false;
+        return;
+    }
 
     if (!productoActual) {
         mostrarMensaje('No se pudo encontrar el producto.');

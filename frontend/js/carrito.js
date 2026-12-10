@@ -9,8 +9,10 @@ const totalEl = document.getElementById('carrito-total')
 const mensajeEl = document.getElementById('mensaje')
 const seccionVacia = document.getElementById('carrito-vacio')
 const seccionContenido = document.getElementById('carrito-contenido')
+const seccionAdminNoCompra = document.getElementById('admin-no-compra')
 const btnVaciar = document.getElementById('btn-vaciar')
 const btnPedido = document.getElementById('btn-pedido')
+const esAdministrador = obtenerUsuario()?.rol === 'admin'
 
 const formatoPrecio = (n) =>
   'RD$ ' + Number(n).toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -122,6 +124,11 @@ const irALogin = () => {
 const realizarPedido = async () => {
   ocultarMensaje()
 
+  if (esAdministrador) {
+    seccionAdminNoCompra.hidden = false
+    return
+  }
+
   const items = CarritoStore.itemsParaPedido()
   if (items.length === 0) {
     mostrarMensaje('Tu carrito esta vacio')
@@ -194,4 +201,10 @@ btnVaciar.addEventListener('click', () => {
 
 btnPedido.addEventListener('click', realizarPedido)
 
-dibujar()
+if (esAdministrador) {
+  seccionVacia.hidden = true
+  seccionContenido.hidden = true
+  seccionAdminNoCompra.hidden = false
+} else {
+  dibujar()
+}
