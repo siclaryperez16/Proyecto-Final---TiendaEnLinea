@@ -10,9 +10,22 @@
 </head>
 <body>
 
-  <div id="navbar"></div>
+    
+  <header class="encabezado">
+    <a href="./index.html" class="logo"><img src="./img/logo-krumbl.png" alt="Logo Krumbl"></a>
+    <nav class="menu-principal" aria-label="Navegación principal">
+      <a href="./index.html" data-solo="invitado cliente admin">Inicio</a>
+      <a href="./index.html#catalogo" data-solo="invitado cliente admin">Catálogo</a>
+      <a href="./carrito.html" data-solo="invitado cliente">Carrito</a>
+      <a href="./mispedidos.html" data-solo="cliente">Mis pedidos</a>
+      <a href="./adminProductos.html" data-solo="admin">Productos</a>
+      <a href="./adminPedidos.html" class="activo" data-solo="admin">Pedidos</a>
+      <a href="./login.html" class="boton-menu" data-solo="invitado">Iniciar sesión</a>
+      <button type="button" id="salir" class="boton-menu" data-solo="cliente admin">Cerrar sesión</button>
+    </nav>
+  </header>
 
-  <main class="contenedor">
+  <main class="pagina-interior">
     <h1>Pedidos de clientes</h1>
 
     <!-- Mensajes de exito o error -->
@@ -26,7 +39,6 @@
         <option value="pendiente">Pendiente</option>
         <option value="enviado">Enviado</option>
         <option value="entregado">Entregado</option>
-        <option value="cancelado">Cancelado</option>
       </select>
       <span id="contador" class="admin-contador"></span>
     </div>
@@ -39,7 +51,7 @@
       <p>No hay pedidos para mostrar.</p>
     </section>
 
-   
+    
     <div id="tabla-contenedor" class="tabla-contenedor" hidden>
       <table class="tabla-admin-pedidos">
         <thead>
@@ -61,7 +73,7 @@
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/adminPedidos.js"></script>
+  <script src="js/nav.js?v=2"></script>
+  <script src="js/adminPedidos.js?v=2"></script>
 </body>
 </html>

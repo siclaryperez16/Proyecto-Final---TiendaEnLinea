@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const Pedido = require('../models/Pedido');
 const Producto = require('../models/Producto');
 
-const Estados = ['pendiente', 'enviado', 'entregado', 'cancelado']
+const ESTADOS = ['pendiente', 'enviado', 'entregado']
 
 //Devuelve una lista de items 
 
@@ -152,15 +152,8 @@ const cambiarEstado = async (req, res) => {
       return res.status(404).json({ mensaje: 'Pedido no encontrado' })
     }
 
-    if (pedido.estado === 'cancelado') {
-      return res.status(400).json({ mensaje: 'Un pedido cancelado no puede cambiar de estado' })
-    }
     if (pedido.estado === estado) {
       return res.status(200).json(pedido)
-    }
-
-    if (estado === 'cancelado') {
-      await devolverStock(pedido.items)
     }
 
     pedido.estado = estado

@@ -1,19 +1,8 @@
 
 const CARRITO_API_URL = typeof API_URL !== 'undefined' ? API_URL : 'http://localhost:3000'
-const CARRITO_CLAVE_TOKEN = 'token' // clave con la que P1 guarda el token
 const PAGINA_LOGIN = 'login.html'
 const PAGINA_MIS_PEDIDOS = 'mispedidos.html'
-const IMAGEN_POR_DEFECTO = 'img/sin-imagen.png'
-
-const obtenerToken = () => {
-  try {
-    return localStorage.getItem(CARRITO_CLAVE_TOKEN)
-  } catch (error) {
-    return null
-  }
-}
-
-
+const IMAGEN_POR_DEFECTO = 'img/sin-imagen.jpg'
 
 const cuerpoTabla = document.getElementById('carrito-items')
 const totalEl = document.getElementById('carrito-total')
@@ -184,7 +173,7 @@ const realizarPedido = async () => {
       mostrarMensaje('Solo los clientes pueden realizar pedidos')
     } else {
       // 400 (stock insuficiente, datos invalidos), 404 (producto no existe), etc.
-      mostrarMensaje(datos.mensaje || 'No se pudo realizar el pedido')
+      mostrarMensaje(datos.mensaje || datos.message || datos.error || 'No se pudo realizar el pedido')
     }
   } catch (error) {
     console.error('Error al realizar el pedido:', error)

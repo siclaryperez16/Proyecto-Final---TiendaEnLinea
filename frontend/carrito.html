@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito | Tienda</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/carrito.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <a href="./index.html" class="logo"><img src="./img/logo-krumbl.png" alt="Logo Krumbl"></a>
+    <nav class="menu-principal" aria-label="Navegación principal">
+      <a href="./index.html" data-solo="invitado cliente admin">Inicio</a>
+      <a href="./index.html#catalogo" data-solo="invitado cliente admin">Catálogo</a>
+      <a href="./carrito.html" class="activo" data-solo="invitado cliente">Carrito</a>
+      <a href="./mispedidos.html" data-solo="cliente">Mis pedidos</a>
+      <a href="./adminProductos.html" data-solo="admin">Panel admin</a>
+      <a href="./login.html" class="boton-menu" data-solo="invitado">Iniciar sesión</a>
+      <button type="button" id="salir" class="boton-menu" data-solo="cliente admin">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main class="pagina-interior">
+    <h1>Mi carrito</h1>
+
+    <!-- Mensajes de exito o error -->
+    <div id="mensaje" class="mensaje" role="alert" hidden></div>
+
+    <!-- Carrito vacio -->
+    <section id="carrito-vacio" class="carrito-vacio" aria-live="polite">
+      <span class="carrito-vacio-icono" aria-hidden="true">♡</span>
+      <p>Tu carrito está vacío. Agrega productos para empezar tu pedido.</p>
+      <a href="./index.html#catalogo" class="boton-principal">Explorar productos</a>
+    </section>
+
+    <!-- Carrito con productos -->
+    <section id="carrito-contenido" hidden>
+      <div class="tabla-contenedor">
+        <table class="tabla-carrito">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+              <th><span class="solo-lectores">Quitar</span></th>
+            </tr>
+          </thead>
+         
+          <tbody id="carrito-items"></tbody>
+        </table>
+      </div>
+
+      <div class="resumen">
+        <p class="resumen-total">
+          Total: <strong id="carrito-total">RD$ 0.00</strong>
+        </p>
+        <div class="resumen-botones">
+          <button type="button" id="btn-vaciar" class="boton-secundario">Vaciar carrito</button>
+          <button type="button" id="btn-pedido" class="boton-principal">Realizar pedido</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+ 
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js?v=2"></script>
+  <script src="js/carritoStore.js"></script>
+  <script src="js/carrito.js?v=2"></script>
+</body>
+</html>

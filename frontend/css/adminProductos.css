@@ -1,0 +1,134 @@
+.panel-admin {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.5fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.panel-formulario,
+.panel-listado {
+    padding: 25px;
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.panel-formulario h2,
+.panel-listado h2 {
+    color: var(--malva);
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.panel-formulario form {
+    width: 100%;
+}
+
+.vista-previa {
+    width: 100%;
+    max-height: 180px;
+    min-height: 150px;
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px dashed var(--rosa);
+    border-radius: 10px;
+    background-color: var(--rosa-claro);
+    object-fit: contain;
+}
+
+.vista-previa[hidden] {
+    display: none;
+}
+
+.acciones-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.acciones-formulario button {
+    flex: 1;
+}
+
+/* Tabla de productos */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-productos {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.tabla-productos th {
+    padding: 14px 12px;
+    background-color: var(--rosa-claro);
+    color: var(--malva);
+    text-align: left;
+    font-size: 13px;
+}
+
+.tabla-productos td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--borde);
+    color: var(--texto);
+    font-size: 13px;
+}
+
+.tabla-productos tr:hover td {
+    background-color: var(--crema);
+}
+
+.tabla-productos img {
+    width: 65px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Botones de acciones de la tabla */
+
+.tabla-productos button {
+    padding: 7px 12px;
+    margin: 3px;
+    border: none;
+    border-radius: 7px;
+    background-color: var(--rosa-claro);
+    color: var(--malva);
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--transicion);
+}
+
+.tabla-productos button:hover {
+    background-color: var(--rosa);
+}
+
+/* Responsive */
+
+@media (max-width: 950px) {
+    .panel-admin {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .panel-formulario,
+    .panel-listado {
+        padding: 17px;
+    }
+
+    .acciones-formulario {
+        flex-direction: column;
+    }
+
+    .acciones-formulario button {
+        width: 100%;
+    }
+}
