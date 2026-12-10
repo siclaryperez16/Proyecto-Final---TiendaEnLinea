@@ -65,7 +65,7 @@ const pedidoSchema = new mongoose.Schema({
    {strict: 'throw'}
 );
 
-pedidoSchema.pre('validate', function(next) {
+pedidoSchema.pre('validate', function() {
     if (Array.isArray(this.items) && this.items.length > 0 && typeof this.total ===
  'number') {
     const suma = this.items.reduce((acc, i) => acc + i.precio * i.cantidad, 0)
@@ -73,12 +73,10 @@ pedidoSchema.pre('validate', function(next) {
         this.invalidate('total', 'El total no coincide con la suma de los items');
     }
 }
-next();
 });
 
-const activarValidacionEnUpdate = function(next) {
-    this.setOptions({ runValidators: true, new: true });
-    next();
+const activarValidacionEnUpdate = function() {
+    this.setOptions({ runValidators: true });
 };
 
 pedidoSchema.pre('findOneAndUpdate', activarValidacionEnUpdate);

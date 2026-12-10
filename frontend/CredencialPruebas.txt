@@ -1,0 +1,3 @@
+ADMIN_NAME=Administradora Krumbl
+ADMIN_EMAIL=admin@krumbl.test
+ADMIN_PASSWORD=o1cq5hQjf_ClD0yS-INnh0G7zP0iJO8K
