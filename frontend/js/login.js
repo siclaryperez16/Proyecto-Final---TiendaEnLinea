@@ -23,7 +23,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             alert('Bienvenido/a. Has iniciado sesion correctamente.');
 
-            window.location.href = datos.usuario.rol === 'admin'? 'admin-productos.html' : 'index.html';
+            window.location.href = datos.usuario.rol === 'admin'
+                ? 'adminProductos.html'
+                : 'index.html';
 
         } catch (error) {
             // mostramos el mensaje si los datos no son correctos
