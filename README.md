@@ -145,7 +145,7 @@ La cuenta de administrador se crea al ejecutar `npm run seed`, utilizando los da
 
 | Rol | Email | Contraseña |
 |---|---|---|
-| Administrador | admin@krumbl.test | KrumblAdmin123 |
+| Administrador | admin@krumbl.test | o1cq5hQjf_ClD0yS-INnh0G7zP0iJO8K |
 
 **Cliente:** puede crear una cuenta desde el formulario de registro de la tienda.
 
