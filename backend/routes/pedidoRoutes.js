@@ -16,10 +16,11 @@ const rol = require('../middlewares/rol');
 //cliente
 
 router.post('/', auth, rol('cliente'), crearPedido)
-router.get('/mis_Pedidos', auth, rol('cliente'), misPedidos)
+// Esta ruta específica debe ir antes de las rutas parametrizadas.
+router.get('/mis-pedidos', auth, rol('cliente'), misPedidos)
 
 //administrador
-router.get('/', auth, rol('administrador'), listarPedidos)  
-router.put('/:id', auth, rol('administrador'), cambiarEstado)
+router.get('/', auth, rol('admin'), listarPedidos)
+router.put('/:id/estado', auth, rol('admin'), cambiarEstado)
 
 module.exports = router;

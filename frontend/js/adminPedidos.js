@@ -4,17 +4,15 @@
 
 
 const ADMIN_API_URL = typeof API_URL !== 'undefined' ? API_URL : 'http://localhost:3000'
-const ADMIN_CLAVE_TOKEN = 'token' 
 const ADMIN_PAGINA_LOGIN = 'login.html'
 // ---------------------------------------------------------------
 
-const ESTADOS = ['pendiente', 'enviado', 'entregado', 'cancelado']
+const ESTADOS = ['pendiente', 'enviado', 'entregado']
 
 const ETIQUETAS_ESTADO = {
   pendiente: 'Pendiente',
   enviado: 'Enviado',
   entregado: 'Entregado',
-  cancelado: 'Cancelado'
 }
 
 const cuerpoEl = document.getElementById('pedidos-cuerpo')
@@ -50,14 +48,6 @@ const mostrarMensaje = (texto, tipo = 'error') => {
 const ocultarMensaje = () => {
   mensajeEl.hidden = true
   mensajeEl.textContent = ''
-}
-
-const obtenerToken = () => {
-  try {
-    return localStorage.getItem(ADMIN_CLAVE_TOKEN)
-  } catch (error) {
-    return null
-  }
 }
 
 const irALogin = () => {
@@ -97,16 +87,6 @@ const pedir = async (ruta, opciones = {}) => {
 // Cambia el estado de un pedido en el backend
 const cambiarEstado = async (pedido, nuevoEstado, selector) => {
   ocultarMensaje()
-
-  if (nuevoEstado === 'cancelado') {
-    const seguro = confirm(
-      'Al cancelar el pedido se devuelve el stock y ya no se podra cambiar su estado. Continuar?'
-    )
-    if (!seguro) {
-      selector.value = pedido.estado
-      return
-    }
-  }
 
   selector.disabled = true
   try {
@@ -186,7 +166,6 @@ const crearFila = (pedido) => {
     selector.append(opcion)
   }
   selector.value = pedido.estado
-  if (pedido.estado === 'cancelado') selector.disabled = true
   selector.addEventListener('change', () => cambiarEstado(pedido, selector.value, selector))
   celdaEstado.append(selector)
 

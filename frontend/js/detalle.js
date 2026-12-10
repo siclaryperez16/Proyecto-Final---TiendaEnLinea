@@ -27,7 +27,7 @@ const formatearPrecio = (precio) => {
 // Preparo la dirección de la imagen del producto.
 const obtenerImagen = (imagen) => {
     if (!imagen) {
-        return './img/sin-imagen.png';
+        return './img/sin-imagen.jpg';
     }
 
     if (imagen.startsWith('http://') || imagen.startsWith('https://')) {
@@ -90,7 +90,7 @@ const mostrarDetalleProducto = () => {
     // Si la fotografía no carga, utilizo la imagen predeterminada.
     imagenProducto.onerror = () => {
         imagenProducto.onerror = null;
-        imagenProducto.src = './img/sin-imagen.png';
+        imagenProducto.src = './img/sin-imagen.jpg';
     };
 
     categoriaProducto.textContent = productoActual.categoria || 'Repostería artesanal';
@@ -157,17 +157,14 @@ formularioDetalle.addEventListener('submit', (evento) => {
 
     const cantidad = Number(cantidadProducto.value);
 
-    // Aquí utilizo la función del almacenamiento del carrito.
-    if (typeof agregarAlCarrito !== 'function') {
-        console.error('No se encontró la función agregarAlCarrito.');
-        mostrarMensaje('No se pudo agregar el producto al carrito.');
-        return;
-    }
-
     try {
-        agregarAlCarrito(productoActual, cantidad);
+        const resultado = CarritoStore.agregar(productoActual, cantidad);
+        if (!resultado.ok) {
+            mostrarMensaje(resultado.mensaje);
+            return;
+        }
 
-        mensajeDetalle.textContent = '¡Producto agregado al carrito!';
+        mensajeDetalle.textContent = resultado.mensaje;
         mensajeDetalle.hidden = false;
 
     } catch (error) {

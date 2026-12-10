@@ -1,0 +1,160 @@
+
+
+.admin-filtro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 14px 20px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background-color: var(--blanco);
+    box-shadow: var(--sombra);
+}
+
+.admin-filtro label {
+    color: var(--malva);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.admin-filtro select {
+    width: auto;
+    min-width: 170px;
+}
+
+.admin-contador {
+    margin-left: auto;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+/* Tabla */
+
+.tabla-admin-pedidos th,
+.tabla-admin-pedidos td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rosa-claro);
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabla-admin-pedidos th {
+    background-color: var(--rosa-claro);
+    color: var(--malva);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabla-admin-pedidos tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-admin-pedidos tbody tr:hover {
+    background-color: var(--crema);
+}
+
+.admin-cliente-nombre {
+    display: block;
+    font-weight: bold;
+}
+
+.admin-cliente-email {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.admin-items {
+    list-style: none;
+}
+
+.admin-items li {
+    padding: 2px 0;
+}
+
+.tabla-admin-pedidos td[data-label="Total"] {
+    color: var(--malva);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Selector de estado: toma el color de la clase estado-* */
+
+.selector-estado {
+    width: auto;
+    min-width: 145px;
+    padding: 7px 14px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transicion);
+}
+
+.selector-estado.estado-pendiente {
+    border-color: #eed48c;
+}
+
+.selector-estado.estado-enviado {
+    border-color: var(--borde);
+}
+
+.selector-estado.estado-entregado {
+    border-color: #bfe3cb;
+}
+
+.selector-estado:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+/* Celular: cada pedido pasa a ser una tarjeta */
+
+@media (max-width: 800px) {
+    .admin-contador {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .tabla-admin-pedidos thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .tabla-admin-pedidos,
+    .tabla-admin-pedidos tbody,
+    .tabla-admin-pedidos tr,
+    .tabla-admin-pedidos td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabla-admin-pedidos tr {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .tabla-admin-pedidos td {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 6px 16px;
+        border-bottom: none;
+    }
+
+    .tabla-admin-pedidos td[data-label]::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        color: var(--malva);
+        font-size: 13px;
+        font-weight: bold;
+    }
+}
