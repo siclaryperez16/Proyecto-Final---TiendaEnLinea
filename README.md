@@ -13,10 +13,11 @@ Además, cuenta con un panel de administración para gestionar los productos y l
 
 ## Integrantes
 
-| Integrante| Nombre        | Matrícula | Área principal |
+| Integrante | Nombre | Matrícula | Área principal |
+|---|---|---|---|
 | Persona 1 | Ruby Martínez | 2025-1034 | Autenticación, base del proyecto y documentación |
 | Persona 2 | Siclary Pérez | 2025-1066 | Productos, catálogo y panel de productos |
-| Persona 3 | Liss Espíritu | 2025'1193 | Carrito, pedidos y panel de pedidos |
+| Persona 3 | Liss Espíritu | 2025-1193 | Carrito, pedidos y panel de pedidos |
 
 ## Enlaces del proyecto
 
