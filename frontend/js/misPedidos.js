@@ -6,7 +6,6 @@
 
 
 const PEDIDOS_API_URL = typeof API_URL !== 'undefined' ? API_URL : 'http://localhost:3000'
-const PEDIDOS_CLAVE_TOKEN = 'token' // clave con la que P1 guarda el token
 const PEDIDOS_PAGINA_LOGIN = 'login.html'
 
 
@@ -19,7 +18,6 @@ const ETIQUETAS_ESTADO = {
   pendiente: 'Pendiente',
   enviado: 'Enviado',
   entregado: 'Entregado',
-  cancelado: 'Cancelado'
 }
 
 const formatoPrecio = (n) =>
@@ -39,14 +37,6 @@ const mostrarError = (texto) => {
   mensajeEl.textContent = texto
   mensajeEl.className = 'mensaje mensaje-error'
   mensajeEl.hidden = false
-}
-
-const obtenerToken = () => {
-  try {
-    return localStorage.getItem(PEDIDOS_CLAVE_TOKEN)
-  } catch (error) {
-    return null
-  }
 }
 
 const irALogin = () => {

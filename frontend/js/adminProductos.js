@@ -34,7 +34,7 @@ const formatearPrecio = (precio) => {
 // Aquí preparo la dirección de las imágenes guardadas con Multer.
 const obtenerImagen = (imagen) => {
     if (!imagen) {
-        return './img/sin-imagen.png';
+        return './img/sin-imagen.jpg';
     }
 
     if (imagen.startsWith('http://') || imagen.startsWith('https://')) {
@@ -86,7 +86,7 @@ const cargarProductos = async () => {
         const datos = await respuesta.json();
 
         if (!respuesta.ok) {
-            throw new Error(datos.mensaje || 'No se pudieron cargar los productos.');
+            throw new Error(datos.mensaje || datos.message || datos.error || 'No se pudieron cargar los productos.');
         }
 
         productos = Array.isArray(datos) ? datos : [];
@@ -119,7 +119,7 @@ const crearFilaProducto = (producto) => {
     // Si la fotografía no carga, utilizo la imagen predeterminada.
     imagen.onerror = () => {
         imagen.onerror = null;
-        imagen.src = './img/sin-imagen.png';
+        imagen.src = './img/sin-imagen.jpg';
     };
 
     celdaFoto.appendChild(imagen);

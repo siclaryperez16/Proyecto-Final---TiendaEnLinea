@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis pedidos | Tienda</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/carrito.css">
+</head>
+<body>
+  
+  <header class="encabezado">
+    <a href="./index.html" class="logo"><img src="./img/logo-krumbl.png" alt="Logo Krumbl"></a>
+    <nav class="menu-principal" aria-label="Navegación principal">
+      <a href="./index.html" data-solo="invitado cliente admin">Inicio</a>
+      <a href="./index.html#catalogo" data-solo="invitado cliente admin">Catálogo</a>
+      <a href="./carrito.html" data-solo="invitado cliente">Carrito</a>
+      <a href="./mispedidos.html" class="activo" data-solo="cliente">Mis pedidos</a>
+      <a href="./adminProductos.html" data-solo="admin">Panel admin</a>
+      <a href="./login.html" class="boton-menu" data-solo="invitado">Iniciar sesión</a>
+      <button type="button" id="salir" class="boton-menu" data-solo="cliente admin">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main class="pagina-interior">
+    <h1>Mis pedidos</h1>
+
+    <!-- Mensajes de error -->
+    <div id="mensaje" class="mensaje" role="alert" hidden></div>
+
+    <!-- Cargando -->
+    <p id="cargando" class="estado-carga" role="status"><span class="indicador-carga" aria-hidden="true"></span>Cargando tus pedidos...</p>
+
+    <!-- Sin pedidos -->
+    <section id="sin-pedidos" class="carrito-vacio" hidden>
+      <span class="carrito-vacio-icono" aria-hidden="true">♡</span>
+      <p>Todavía no has realizado ningún pedido.</p>
+      <a href="./index.html#catalogo" class="boton-principal">Explorar productos</a>
+    </section>
+
+   
+    <section id="lista-pedidos" class="lista-pedidos"></section>
+  </main>
+
+ 
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js?v=2"></script>
+  <script src="js/misPedidos.js?v=2"></script>
+</body>
+</html>

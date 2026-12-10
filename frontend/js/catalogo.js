@@ -24,7 +24,7 @@ const formatearPrecio = (precio) => {
 // Preparo la dirección de la imagen para poder mostrarla en el catálogo.
 const obtenerImagen = (imagen) => {
     if (!imagen) {
-        return './img/sin-imagen.png';
+        return './img/sin-imagen.jpg';
     }
 
     // Si la imagen ya tiene una dirección completa, la utilizo directamente.
@@ -102,7 +102,7 @@ const mostrarProductos = (lista) => {
         const imagenTarjeta = tarjeta.querySelector('img');
 
         imagenTarjeta.addEventListener('error', () => {
-            imagenTarjeta.src = './img/sin-imagen.png';
+            imagenTarjeta.src = './img/sin-imagen.jpg';
         }, { once: true });
 
         listaProductos.appendChild(tarjeta);

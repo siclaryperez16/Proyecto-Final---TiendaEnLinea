@@ -51,7 +51,7 @@ const pedidoSchema = new mongoose.Schema({
         type: String,
         required:[true, 'El estado es obligatorio'],
         enum: {
-            values: ['pendiente', 'enviado', 'entregado', 'cancelado'],
+            values: ['pendiente', 'enviado', 'entregado'],
             message: 'Estado invalido'  
         },
         default: 'pendiente'
