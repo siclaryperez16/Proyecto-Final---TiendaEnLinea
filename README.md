@@ -23,7 +23,6 @@ Además, cuenta con un panel de administración para gestionar los productos y l
 
 - **Repositorio GitHub:** https://github.com/siclaryperez16/Proyecto-Final---TiendaEnLinea.git 
 
-
 ## Tecnologías utilizadas
 
 - **HTML5:** estructura de las páginas.
