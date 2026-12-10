@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del producto | Krumbl</title>
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/catalogo.css">
+</head>
+<body>
+
+    <!-- Menú principal -->
+    <header class="encabezado">
+
+        <a href="./index.html" class="logo">
+            <img src="./img/logo-krumbl.png" alt="Logo Krumbl">
+        </a>
+
+        <nav class="menu-principal">
+            <a href="./index.html">Inicio</a>
+            <a href="./index.html#catalogo">Catálogo</a>
+            <a href="./carrito.html" data-solo="invitado cliente">Carrito <span id="contador" class="contador" hidden>0</span></a>
+            <a href="./mispedidos.html" data-solo="cliente">Mis pedidos</a>
+            <a href="./adminProductos.html" data-solo="admin">Panel admin</a>
+            <a href="./login.html" class="boton-menu" data-solo="invitado">Iniciar sesión</a>
+            <button type="button" id="salir" class="boton-menu" data-solo="cliente admin">Cerrar sesión</button>
+        </nav>
+
+    </header>
+
+    <main class="pagina-interior">
+
+        <!-- Ruta de navegación -->
+        <nav class="migas-pan">
+            <a href="./index.html">Inicio</a>
+            <span>/</span>
+            <a href="./index.html#catalogo">Catálogo</a>
+            <span>/</span>
+            <span>Producto</span>
+        </nav>
+
+        <!-- Aquí el JavaScript avisa si el producto no existe o no se pudo cargar -->
+        <p id="mensaje-detalle" class="mensaje-catalogo" hidden></p>
+
+        <!-- Información del producto -->
+        <section class="detalle-producto" id="detalle-producto">
+
+            <div class="detalle-foto">
+                <img
+                    id="imagen-producto"
+                    src="./img/sin-imagen.png"
+                    alt="Fotografía del producto"
+                >
+            </div>
+
+            <div class="detalle-contenido">
+
+                <span class="etiqueta" id="categoria-producto">
+                    REPOSTERÍA ARTESANAL
+                </span>
+
+                <h1 id="nombre-producto">
+                    Nombre del producto
+                </h1>
+
+                <p class="precio" id="precio-producto">
+                    RD$ 0.00
+                </p>
+
+                <p id="descripcion-producto">
+                    Un antojo preparado con cariño por Krumbl.
+                </p>
+
+                <p class="stock-producto" id="stock-producto"></p>
+
+                <form id="form-agregar-detalle">
+
+                    <label for="cantidad-producto">
+                        Cantidad
+                    </label>
+
+                    <input
+                        type="number"
+                        id="cantidad-producto"
+                        name="cantidad"
+                        min="1"
+                        value="1"
+                    >
+
+                    <button type="submit" class="boton-principal" id="boton-agregar-detalle">
+                        Agregar al carrito
+                    </button>
+
+                </form>
+
+                <a href="./index.html#catalogo" class="enlace-volver">
+                    ← Volver al catálogo
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+
+        <a href="./index.html" class="logo-footer">
+            <img src="./img/logo-krumbl-blanco.png" alt="Krumbl">
+        </a>
+
+        <p>Hecho con amor, pensado para ti.</p>
+
+    </footer>
+
+    <div id="aviso" class="aviso"></div>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/carritoStore.js"></script>
+    <script src="./js/detalle.js"></script>
+</body>
+</html>

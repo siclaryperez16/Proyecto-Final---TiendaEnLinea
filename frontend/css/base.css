@@ -1,12 +1,17 @@
-
+/* Colores de Krumbl */
 :root {
-    --color-principal: #8A5368;
-    --color-secundario: #E9C8D3;
-    --color-fondo: #FFF9F0;
-    --color-rosa: #FFF0F3;
-    --color-texto: #55414A;
-    --color-blanco: #ffffff;
-    --color-borde: #E9C8D3;
+    --malva: #8A5368;
+    --malva-oscuro: #704052;
+    --rosa: #E9C8D3;
+    --rosa-claro: #FFF0F3;
+    --crema: #FFF9F0;
+    --blanco: #ffffff;
+    --texto: #55414A;
+    --texto-suave: #7D6872;
+    --borde: #E9C8D3;
+    --radio: 16px;
+    --sombra: 0 6px 20px rgba(138, 83, 104, 0.12);
+    --transicion: all 0.25s ease;
 }
 
 * {
@@ -17,87 +22,194 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
+    background-color: var(--crema);
+    color: var(--texto);
     line-height: 1.6;
 }
 
-header {
-    background-color: var(--color-blanco);
-    padding: 18px 8%;
-    border-bottom: 1px solid var(--color-borde);
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+img {
+    max-width: 100%;
+    display: block;
 }
 
 a {
-    color: var(--color-principal);
+    color: var(--malva);
     text-decoration: none;
 }
 
-a:hover {
-    color: #704052;
-}
-
 button {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-    border: none;
-    border-radius: 8px;
-    padding: 10px 18px;
+    font-family: inherit;
     cursor: pointer;
-    font-size: 15px;
 }
 
-button:hover {
-    background-color: #704052;
+[hidden] {
+    display: none !important;
+}
+
+/* Encabezado */
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 8%;
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+}
+
+.logo img {
+    height: 55px;
+    width: auto;
+}
+
+.menu-principal {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.menu-principal a {
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: bold;
+    transition: var(--transicion);
+}
+
+.menu-principal a:hover,
+.menu-principal a.activo {
+    color: var(--malva);
+}
+
+.boton-menu {
+    padding: 9px 20px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--malva);
+    color: var(--blanco) !important;
+    font-size: 13px;
+    font-weight: bold;
+    transition: var(--transicion);
+}
+
+.boton-menu:hover {
+    background-color: var(--malva-oscuro);
+}
+
+.contador {
+    padding: 2px 7px;
+    border-radius: 20px;
+    background-color: var(--malva);
+    color: var(--blanco);
+    font-size: 12px;
+}
+
+/* Botones */
+
+.boton-principal,
+.boton-secundario {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid var(--malva);
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    transition: var(--transicion);
+}
+
+.boton-principal {
+    background-color: var(--malva);
+    color: var(--blanco);
+}
+
+.boton-principal:hover {
+    background-color: var(--malva-oscuro);
+}
+
+.boton-principal:disabled {
+    background-color: #eeeeee;
+    border-color: #eeeeee;
+    color: #aaaaaa;
+    cursor: not-allowed;
+}
+
+.boton-secundario {
+    background-color: transparent;
+    color: var(--malva);
+}
+
+.boton-secundario:hover {
+    background-color: var(--rosa-claro);
+}
+
+/* Textos y secciones */
+
+.etiqueta {
+    color: var(--malva);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.titulo-seccion {
+    text-align: center;
+}
+
+.titulo-seccion h1 {
+    margin: 10px 0;
+    color: var(--malva);
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+}
+
+.titulo-seccion p {
+    color: var(--texto-suave);
+}
+
+.pagina-interior {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* Formularios */
+
+.campo-formulario {
+    margin-bottom: 16px;
+}
+
+.campo-formulario label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--malva);
+    font-size: 14px;
+    font-weight: bold;
 }
 
 input,
 textarea,
 select {
     width: 100%;
-    padding: 11px;
-    border: 1px solid var(--color-borde);
-    border-radius: 8px;
+    padding: 11px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background-color: var(--blanco);
+    color: var(--texto);
+    font-family: inherit;
     font-size: 15px;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-    outline: 2px solid var(--color-principal);
-    outline-offset: 1px;
+    outline: 2px solid var(--malva);
 }
 
-main {
-    width: 90%;
-    max-width: 1200px;
-    margin: 35px auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: var(--color-blanco);
-    border: 1px solid var(--color-borde);
-}
-
-th,
-td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid var(--color-borde);
-}
-
-th {
-    background-color: var(--color-rosa);
-    color: var(--color-principal);
+.mensaje-formulario {
+    min-height: 22px;
+    font-size: 14px;
 }
 
 .mensaje-error {
@@ -114,8 +226,72 @@ th {
     border-radius: 8px;
 }
 
-footer {
+/* Aviso flotante */
+
+.aviso {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    max-width: 320px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background-color: var(--malva);
+    color: var(--blanco);
+    opacity: 0;
+    transition: var(--transicion);
+}
+
+.aviso.visible,
+.aviso.mostrar,
+.aviso.activo {
+    opacity: 1;
+}
+
+/* Pie de página */
+
+.pie-pagina {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 35px 8%;
+    background-color: var(--malva);
+    border-radius: 40px 40px 0 0;
+    color: var(--blanco);
     text-align: center;
-    padding: 20px;
-    color: var(--color-texto);
+}
+
+.logo-footer img {
+    height: 80px;
+    width: auto;
+}
+
+.pie-pagina p {
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.pie-pagina small {
+    font-size: 12px;
+}
+
+/* Tablas */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Celular */
+
+@media (max-width: 700px) {
+    .encabezado {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .menu-principal {
+        justify-content: center;
+        gap: 14px;
+    }
 }

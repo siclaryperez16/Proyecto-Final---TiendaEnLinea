@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krumbl | Repostería artesanal</title>
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/catalogo.css"></head>
+<body>
+
+    <!-- Encabezado y menú principal -->
+    <header class="encabezado">
+        <a href="./index.html" class="logo">
+            <img src="./img/logo-krumbl.png" alt="Logo Krumbl">
+        </a>
+
+        <nav class="menu-principal">
+            <a href="./index.html" class="activo">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="./carrito.html" data-solo="invitado cliente">Carrito <span id="contador" class="contador" hidden>0</span></a>
+            <a href="./mispedidos.html" data-solo="cliente">Mis pedidos</a>
+            <a href="./adminProductos.html" data-solo="admin">Panel admin</a>
+            <a href="./login.html" class="boton-menu" data-solo="invitado">Iniciar sesión</a>
+            <button type="button" id="salir" class="boton-menu" data-solo="cliente admin">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Presentación principal -->
+        <section class="hero">
+            <div class="hero-contenido">
+                <span class="etiqueta">REPOSTERÍA ARTESANAL</span>
+
+                <h1>Un poquito de dulzura en cada momento.</h1>
+
+                <p>
+                    Pasteles, cupcakes y pequeños antojos preparados
+                    con cariño para acompañar tus momentos especiales.
+                </p>
+
+                <a href="#catalogo" class="boton-principal">
+                    Ver el catálogo
+                </a>
+            </div>
+
+            <div class="hero-imagen">
+                <img src="./img/banner-principal.png"
+                     alt="Deliciosos postres artesanales de Krumbl">
+
+                <div class="sello-hero">
+                    <span>Sweet moments</span>
+                    <small>PASTRY · CAKES · SWEET TREATS</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Características de la repostería -->
+        <section class="atributos">
+
+            <article class="atributo">
+                <span class="icono-atributo">♡</span>
+                <h2>Hecho a mano</h2>
+                <p>Cada pieza se prepara con cariño.</p>
+            </article>
+
+            <article class="atributo">
+                <span class="icono-atributo">✿</span>
+                <h2>Ingredientes frescos</h2>
+                <p>Sabores reales, siempre frescos.</p>
+            </article>
+
+            <article class="atributo">
+                <span class="icono-atributo">♧</span>
+                <h2>Listo para regalar</h2>
+                <p>Pequeños detalles con mucho amor.</p>
+            </article>
+
+        </section>
+
+        <!-- Catálogo de productos -->
+        <section class="seccion-catalogo" id="catalogo">
+
+            <div class="titulo-seccion">
+                <span class="etiqueta">UN ANTOJO PARA CADA MOMENTO</span>
+                <h2>Nuestros antojos</h2>
+                <p>Encuentra ese dulce que estabas buscando.</p>
+            </div>
+
+            <!-- Buscador -->
+            <form class="buscador" id="form-busqueda">
+                <input
+                    type="search"
+                    id="buscar-producto"
+                    placeholder="Busca tu antojo por nombre..."
+                    aria-label="Buscar productos"
+                >
+                <button type="submit" aria-label="Buscar">⌕</button>
+            </form>
+
+            <!-- Categorías -->
+            <div class="filtros-categorias" id="filtros-categorias">
+                <button type="button" class="filtro activo" data-categoria="Todos">Todos</button>
+                <button type="button" class="filtro" data-categoria="Pasteles">Pasteles</button>
+                <button type="button" class="filtro" data-categoria="Cupcakes">Cupcakes</button>
+                <button type="button" class="filtro" data-categoria="Galletas">Galletas</button>
+                <button type="button" class="filtro" data-categoria="Postres">Postres</button>
+                <button type="button" class="filtro" data-categoria="Especiales">Especiales</button>
+            </div>
+
+            <!-- Aquí el JavaScript dibuja los productos que vienen de la API -->
+            <div class="rejilla-productos" id="lista-productos"></div>
+
+            <!-- Aquí el JavaScript muestra "sin resultados" o el error de conexión -->
+            <p id="mensaje-sin-resultados" class="mensaje-catalogo" hidden></p>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <a href="./index.html" class="logo-footer">
+            <img src="./img/logo-krumbl-blanco.png" alt="Krumbl">
+        </a>
+
+        <p>Hecho con amor, pensado para ti.</p>
+
+        <small>
+            © 2026 Krumbl. Todos los derechos reservados.
+        </small>
+    </footer>
+
+    <div id="aviso" class="aviso"></div>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/carritoStore.js"></script>
+    <script src="./js/catalogo.js"></script>
+</body>
+</html>
