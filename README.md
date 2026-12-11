@@ -13,15 +13,15 @@ Además, cuenta con un panel de administración para gestionar los productos y l
 
 ## Integrantes
 
-| Integrante| Nombre        | Matrícula | Área principal |
+| Integrante | Nombre | Matrícula | Área principal |
+|---|---|---|---|
 | Persona 1 | Ruby Martínez | 2025-1034 | Autenticación, base del proyecto y documentación |
 | Persona 2 | Siclary Pérez | 2025-1066 | Productos, catálogo y panel de productos |
-| Persona 3 | Liss Espíritu | 2025'1193 | Carrito, pedidos y panel de pedidos |
+| Persona 3 | Liss Espíritu | 2025-1193 | Carrito, pedidos y panel de pedidos |
 
 ## Enlaces del proyecto
 
 - **Repositorio GitHub:** https://github.com/siclaryperez16/Proyecto-Final---TiendaEnLinea.git 
-
 
 ## Tecnologías utilizadas
 
@@ -320,7 +320,7 @@ Proyecto-Final---TiendaEnLinea/
     └── img/
 ```
 
-La carpeta `backend/uploads/` contiene las fotografías utilizadas por los productos de prueba. Estas imágenes deben incluirse en la entrega para que el catálogo pueda mostrarlas correctamente.
+La carpeta `backend/uploads/` contiene las fotografías utilizadas por los productos de prueba.
 
 ## Reparto del trabajo
 
@@ -328,12 +328,3 @@ La carpeta `backend/uploads/` contiene las fotografías utilizadas por los produ
 - **Siclary:** productos, subida de fotografías, catálogo, detalle de productos y panel de administración de productos.
 - **Liss:** carrito de compras, pedidos, historial de compras y panel de administración de pedidos.
 
-## Consideraciones para la entrega
-
-- Incluir todos los archivos necesarios para ejecutar el proyecto.
-- Incluir `package.json` y `package-lock.json`.
-- Incluir `.env.example`.
-- Incluir las imágenes necesarias dentro de `backend/uploads/` y `frontend/img/`.
-- No incluir `node_modules` en el ZIP.
-- No incluir el archivo `.env` real.
-- Comprobar que el proyecto funcione después de descomprimirlo e instalar sus dependencias.
