@@ -56,56 +56,46 @@ const productosIniciales = [
     }
 ];
 
-const validarConfiguracionAdmin = () => {
-    const nombre = String(process.env.ADMIN_NAME || '').trim();
-    const email = String(process.env.ADMIN_EMAIL || '').trim().toLowerCase();
-    const password = String(process.env.ADMIN_PASSWORD || '');
-
-    if (!nombre || !email || !password) {
-        throw new Error('Configura ADMIN_NAME, ADMIN_EMAIL y ADMIN_PASSWORD en backend/.env');
+// Aquí defino los usuarios de prueba; estas credenciales se anotan en el README y en el informe.
+const usuariosIniciales = [
+    {
+        nombre: 'Administradora Krumbl',
+        email: 'admin@krumbl.test',
+        password: 'admin123',
+        rol: 'admin'
+    },
+    {
+        nombre: 'Cliente de prueba',
+        email: 'cliente@krumbl.test',
+        password: 'cliente123',
+        rol: 'cliente'
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        throw new Error('ADMIN_EMAIL debe ser un correo válido');
-    }
-    if (password.length < 12) {
-        throw new Error('ADMIN_PASSWORD debe tener al menos 12 caracteres');
-    }
-
-    return { nombre, email, password };
-};
+];
 
 const ejecutarSeed = async () => {
     try {
-        const admin = validarConfiguracionAdmin();
         if (!process.env.MONGODB_URI) {
             throw new Error('Falta MONGODB_URI en backend/.env');
         }
 
         await mongoose.connect(process.env.MONGODB_URI);
 
-        const passwordHash = await bcrypt.hash(admin.password, 12);
-        await Usuario.findOneAndUpdate(
-            { email: admin.email },
-            {
-                $set: {
-                    nombre: admin.nombre,
-                    email: admin.email,
-                    password: passwordHash,
-                    rol: 'admin'
-                }
-            },
-            { upsert: true, returnDocument: 'after', runValidators: true, setDefaultsOnInsert: true }
-        );
+        // Aquí borro los datos anteriores para que no se dupliquen al ejecutar el seed varias veces.
+        await Producto.deleteMany({});
+        await Usuario.deleteMany({});
+        await mongoose.connection.collection('pedidos').deleteMany({});
 
-        for (const producto of productosIniciales) {
-            await Producto.findOneAndUpdate(
-                { nombre: producto.nombre },
-                { $set: producto },
-                { upsert: true, returnDocument: 'after', runValidators: true, setDefaultsOnInsert: true }
-            );
+        await Producto.insertMany(productosIniciales);
+
+        // Aquí creo los usuarios con la contraseña encriptada con bcryptjs.
+        for (const usuario of usuariosIniciales) {
+            await Usuario.create({
+                ...usuario,
+                password: await bcrypt.hash(usuario.password, 10)
+            });
         }
 
-        console.log(`Seed completado: 1 administrador y ${productosIniciales.length} productos.`);
+        console.log(`Seed completado: ${usuariosIniciales.length} usuarios y ${productosIniciales.length} productos.`);
     } catch (error) {
         console.error('No se pudo completar el seed:', error.message);
         process.exitCode = 1;

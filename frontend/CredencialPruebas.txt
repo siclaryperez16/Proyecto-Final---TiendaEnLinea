@@ -1,3 +1,7 @@
-ADMIN_NAME=Administradora Krumbl
+ADMIN_NAME=Administrador
 ADMIN_EMAIL=admin@krumbl.test
-ADMIN_PASSWORD=o1cq5hQjf_ClD0yS-INnh0G7zP0iJO8K
+ADMIN_PASSWORD=admin123
+
+CLIENTE_NAME=Cliente de prueba
+CLIENTE_EMAIL=cliente@krumbl.test
+CLIENTE_PASSWORD=cliente123
