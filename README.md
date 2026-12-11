@@ -21,7 +21,7 @@ Además, cuenta con un panel de administración para gestionar los productos y l
 
 ## Enlaces del proyecto
 
-- **Repositorio GitHub:** https://github.com/siclaryperez16/Proyecto-Final---TiendaEnLinea.git 
+- **Repositorio GitHub:** https://github.com/siclaryperez16/Proyecto-Final---TiendaEnLinea.git
 
 ## Tecnologías utilizadas
 
@@ -42,10 +42,11 @@ Además, cuenta con un panel de administración para gestionar los productos y l
 Krumbl utiliza una identidad visual inspirada en la repostería artesanal, con tonos suaves y pastel:
 
 | Color | Código |
-| Rosa suave: `#FFF0F3` |
-| Rosa pastel: `#E9C8D3` |
-| Crema:  `#FFF9F0` |
-| Frambuesa:  `#8A5368` |
+|---|---|
+| Rosa suave | `#FFF0F3` |
+| Rosa pastel | `#E9C8D3` |
+| Crema | `#FFF9F0` |
+| Frambuesa | `#8A5368` |
 
 ## Requisitos previos
 
@@ -87,28 +88,23 @@ El archivo debe contener las siguientes variables:
 MONGODB_URI=tu_uri_de_mongodb
 PORT=3000
 JWT_SECRET=tu_clave_secreta
-ADMIN_NAME=Administradora Krumbl
-ADMIN_EMAIL=admin@krumbl.test
-ADMIN_PASSWORD=KrumblAdmin123
 ```
 
 Completar los valores con los datos correspondientes para conectar con MongoDB y configurar la autenticación.
 
-**Importante:** utilizar una contraseña segura y mantener el archivo `.env` privado. No compartirlo ni incluirlo en el repositorio o en el ZIP de entrega.
-
 ### 5. Cargar los datos iniciales
 
-Desde la carpeta "backend", ejecutar:
+Desde la carpeta `backend`, ejecutar:
 
 ```bash
 npm run seed
 ```
 
-Este comando crea o actualiza el administrador y los seis productos iniciales de Krumbl.
+Este comando carga los datos iniciales de Krumbl, incluyendo los seis productos y los dos usuarios de prueba definidos directamente en el archivo `seed.js`.
 
-El proceso utiliza las variables de entorno para configurar la cuenta administrativa y registra los productos definidos en `seed.js`.
+Las contraseñas de los usuarios se almacenan protegidas mediante bcryptjs.
 
-**Importante:** el seed actualiza los registros que coinciden con el correo del administrador y los nombres de los productos iniciales. No elimina las demás cuentas, productos ni pedidos. Ejecutarlo únicamente en la base de datos correspondiente al proyecto.
+**Importante:** cada vez que se ejecuta el seed, se eliminan los productos, usuarios y pedidos existentes en la base de datos configurada antes de insertar nuevamente los datos iniciales. Por esta razón, debe ejecutarse únicamente en la base de datos correspondiente al proyecto y teniendo en cuenta que se perderán los registros anteriores.
 
 ### 6. Iniciar el servidor
 
@@ -141,15 +137,16 @@ Si se modifica el puerto en `.env`, también se debe actualizar `API_URL` en `fr
 
 ## Credenciales de prueba
 
-La cuenta de administrador se crea al ejecutar `npm run seed`, utilizando los datos configurados en el archivo `.env`.
+El proyecto incluye dos usuarios de prueba que se crean automáticamente al ejecutar `npm run seed`.
 
 | Rol | Email | Contraseña |
 |---|---|---|
-| Administrador | admin@krumbl.test | o1cq5hQjf_ClD0yS-INnh0G7zP0iJO8K |
+| Administrador | admin@krumbl.test | admin123 |
+| Cliente | cliente@krumbl.test | cliente123 |
 
-**Cliente:** puede crear una cuenta desde el formulario de registro de la tienda.
+Estas credenciales están definidas directamente en el archivo `backend/seed.js`.
 
-Para utilizar las credenciales administrativas de esta tabla, las variables `ADMIN_EMAIL` y `ADMIN_PASSWORD` del archivo `.env` deben coincidir con los datos indicados.
+**Importante:** al ejecutar nuevamente el seed, los usuarios de prueba se crean otra vez con las contraseñas establecidas en ese archivo. Estas cuentas las pusimos únicamente para probar el funcionamiento del proyecto.
 
 ## Variables de entorno
 
@@ -160,13 +157,8 @@ El archivo `backend/.env` contiene la configuración necesaria para conectar el 
 | `MONGODB_URI` | Dirección de conexión a MongoDB. |
 | `PORT` | Puerto del servidor. |
 | `JWT_SECRET` | Clave secreta para firmar los tokens. |
-| `ADMIN_NAME` | Nombre de la cuenta administrativa. |
-| `ADMIN_EMAIL` | Correo de la cuenta administrativa. |
-| `ADMIN_PASSWORD` | Contraseña de la cuenta administrativa. |
 
-El archivo `.env` contiene información privada y no se incluye en el repositorio ni en el ZIP de entrega.
 
-Se incluye `.env.example` como plantilla para crear la configuración propia.
 
 ## Funcionalidades del proyecto
 
@@ -271,7 +263,7 @@ Los siguientes comandos se ejecutan desde la carpeta `backend`:
 | `npm install` | Instala las dependencias del proyecto. |
 | `npm start` | Inicia el servidor con Node.js. |
 | `npm run dev` | Inicia el servidor con Nodemon. |
-| `npm run seed` | Crea o actualiza el administrador y los productos iniciales. |
+| `npm run seed` | Elimina los productos, usuarios y pedidos existentes e inserta los dos usuarios y los seis productos iniciales. |
 
 ## Estructura del proyecto
 
@@ -327,4 +319,3 @@ La carpeta `backend/uploads/` contiene las fotografías utilizadas por los produ
 - **Ruby:** autenticación de usuarios, JWT, roles, middlewares, configuración del servidor, frontend base y documentación.
 - **Siclary:** productos, subida de fotografías, catálogo, detalle de productos y panel de administración de productos.
 - **Liss:** carrito de compras, pedidos, historial de compras y panel de administración de pedidos.
-
